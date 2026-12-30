@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project 10 — Submission Summary (Atlas Engine / ATF-1)</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #14211b; background: #f5f6f2; margin: 0; padding: 28px; line-height: 1.5; font-size: 13px; }
+  .sheet { max-width: 920px; margin: 0 auto; background: #fff; padding: 34px 40px; border-radius: 14px; border: 1px solid #d9e1d9; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3b8264; margin: 0 0 6px; }
+  h1 { font-size: 27px; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-size: 15.5px; color: #174b35; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e3eae3; }
+  p, li { color: #415147; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12px; }
+  th, td { border: 1px solid #e0e7e0; padding: 7px 10px; text-align: left; }
+  th { background: #eef2ec; color: #174b35; font-size: 11px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px; }
+  .card { background: #f2f5f0; border: 1px solid #dde6dd; border-radius: 10px; padding: 12px; }
+  .card strong { display: block; font-size: 18px; color: #174b35; }
+  .card span { font-size: 11px; color: #68766d; }
+  pre { background: #14211b; color: #e8f1eb; padding: 12px 14px; border-radius: 8px; font-size: 11.5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f2f4ef; padding: 1px 5px; border-radius: 4px; }
+  @media print { body { background: #fff; padding: 0; } .sheet { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="eyebrow">Project 10 Submission · 30 December 2026</p>
+  <h1>Atlas Engine (ATF-1) — Data Lakehouse &amp; Governance Platform</h1>
+  <p>A self-contained, Dockerized lakehouse built in <code>source/atlas-engine-dev</code> featuring a custom transactional table format (ATF-1) over S3-compatible object storage, PostgreSQL 16 catalog, DuckDB query engine, governance controls, and a modern analytics UI.</p>
+
+  <div class="grid">
+    <div class="card"><strong>20,531,500</strong><span>Real committed ATF-1 Parquet rows (7 tables)</span></div>
+    <div class="card"><strong>158.50 MiB</strong><span>ZSTD Parquet (~8.9× smaller than PG heap)</span></div>
+    <div class="card"><strong>~1.43 s</strong><span>Full 20M-row DuckDB verified aggregation</span></div>
+  </div>
+
+  <h2>Key Capabilities Demonstrated</h2>
+  <ul>
+    <li><strong>Transactional ATF-1 Format:</strong> Immutable ZSTD Parquet files with <code>PARQUET:field_id</code>, segmented manifests, snapshots, <code>If-None-Match</code> CAS writes, optimistic revision checks, compaction with measured savings, and schema evolution.</li>
+    <li><strong>Time Travel &amp; Lineage:</strong> Snapshot lookup via <code>?asOf=</code> and revision pinning (<code>Online Orders</code> V1=150,000 → V2=185,000); cycle-checked lineage DAG with downstream impact traversal.</li>
+    <li><strong>Governance &amp; Security:</strong> Quality rules, alerts, z-score/drift anomaly detection, query-time column masking (<code>deny</code>/<code>null</code>/<code>redact</code>) with side-channel blocking, declarative policy-as-code bundles, and active-snapshot erasure propagation &amp; verification.</li>
+    <li><strong>Analytics &amp; DuckDB Lab:</strong> Dedicated sidebar sections for <em>Analytics &amp; Overview</em>, <em>Data Catalog</em>, <em>Governance Hub</em>, <em>Scale &amp; Storage</em>, and <em>DuckDB Lab &amp; Health</em> with live runtime probes, throughput benchmarks, time-travel diffs, and optimistic conflict checks.</li>
+  </ul>
+
+  <h2>API Quick Reference</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /api/ingest</code> &amp; <code>POST /api/cdc</code></td><td>Inline batch append staging &amp; Debezium-style CDC envelope ingestion</td></tr>
+      <tr><td><code>GET /api/tables/{id}?asOf=</code></td><td>Table metadata &amp; time-travel snapshot resolution</td></tr>
+      <tr><td><code>POST /api/query</code></td><td>Policy-enforced, snapshot-pinned DuckDB query execution</td></tr>
+      <tr><td><code>GET /api/atlas/v1/catalog/search</code></td><td>Cross-dataset catalog search</td></tr>
+      <tr><td><code>GET /api/atlas/v1/analytics/overview</code></td><td>Dashboard KPIs, time-series trends, cost showback &amp; lineage DAG</td></tr>
+      <tr><td><code>GET /api/atlas/v1/system/health</code></td><td>Live PostgreSQL, S3, DuckDB, Parquet, ATF-1 &amp; runtime probes</td></tr>
+      <tr><td><code>POST /api/policies</code> / <code>/policies/bundle</code></td><td>Column-level masking &amp; policy-as-code bundles</td></tr>
+      <tr><td><code>GET /api/lineage/{id}/impact</code></td><td>Recursive downstream impact analysis</td></tr>
+      <tr><td><code>POST /api/erasure</code> / <code>/{id}/execute</code></td><td>Erasure hold + active-snapshot rewrite &amp; verification</td></tr>
+      <tr><td><code>POST /api/tables/{id}/compact</code></td><td>Measured small-file compaction</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Run on Any Machine (One Command)</h2>
+  <pre>bash source/atlas-engine-dev/start.sh</pre>
+  <p>Starts PostgreSQL, S3-compatible storage, and the Atlas web server on <code>http://127.0.0.1:19821</code>, runs migrations, initializes buckets, and seeds the 20.53M-row workspace automatically if empty. Local demo credentials are stored in <code>source/atlas-engine-dev/web.local.env</code>.</p>
+
+  <h2>Honest Scope Notes</h2>
+  <p><code>source/druvex-atlas</code> is a separate unintegrated <em>OpenLakehouse</em> reference stack. In this local development build: Kafka CDC runs via the HTTP envelope API (no embedded Kafka broker), TLS/KMS encryption at rest is not configured, audit logs are in-app PostgreSQL (not externally shipped), erasure verifies active snapshots while disclosing retained historical immutable files, and live data is 20.53M rows rather than a 100M-row multi-node failover test.</p>
+</div>
+</body>
+</html>

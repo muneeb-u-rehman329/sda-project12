@@ -1,0 +1,15 @@
+{
+  "phase": "02I",
+  "engine_tests": 180,
+  "api_browser_checks": 26,
+  "retained_workspace_checks": 4,
+  "retained_query_executions": 63,
+  "committed_rows": 1110000,
+  "commits": 3,
+  "public_ports": 0,
+  "live_lakehouse_containers_unchanged": 13,
+  "existing_non_atlas_at_start": 27,
+  "existing_non_atlas_unchanged": 27,
+  "changed": [],
+  "missing": []
+}

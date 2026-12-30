@@ -1,0 +1,19 @@
+{
+  "phase": "02G",
+  "total_tests_passed": 163,
+  "new_tests": 18,
+  "query_regressions": 63,
+  "preserved_committed_rows": 1110000,
+  "schema_documents": 4,
+  "pre_migration_restore": "PASS",
+  "live_lakehouse_containers_unchanged": 13,
+  "existing_non_atlas_at_start": 29,
+  "existing_non_atlas_unchanged": 25,
+  "changed": [],
+  "missing": [
+    "druvex-ci-e269fd181-308062",
+    "druvex-stock-shlink-api",
+    "druvex-stock-shlink-subpath",
+    "druvex-stock-shlink-ui"
+  ]
+}

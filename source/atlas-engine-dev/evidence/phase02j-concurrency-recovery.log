@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.0.3, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+collecting ... collected 54 items
+
+tests/test_transactions.py::test_publish_and_replay PASSED               [  1%]
+tests/test_transactions.py::test_second_append PASSED                    [  3%]
+tests/test_transactions.py::test_open_rejected PASSED                    [  5%]
+tests/test_transactions.py::test_unprepared_rejected PASSED              [  7%]
+tests/test_transactions.py::test_abort[False] PASSED                     [  9%]
+tests/test_transactions.py::test_abort[True] PASSED                      [ 11%]
+tests/test_transactions.py::test_committed_abort_rejected PASSED         [ 12%]
+tests/test_transactions.py::test_expired[commit] PASSED                  [ 14%]
+tests/test_transactions.py::test_expired[expire] PASSED                  [ 16%]
+tests/test_transactions.py::test_expired[abort] PASSED                   [ 18%]
+tests/test_transactions.py::test_not_yet_expired PASSED                  [ 20%]
+tests/test_transactions.py::test_owner_isolation PASSED                  [ 22%]
+tests/test_transactions.py::test_missing_object_blocks_commit PASSED     [ 24%]
+tests/test_transactions.py::test_corrupt_metadata_blocks_commit PASSED   [ 25%]
+tests/test_transactions.py::test_ten_competing_writers PASSED            [ 27%]
+tests/test_transactions.py::test_same_transaction_concurrent PASSED      [ 29%]
+tests/test_transactions.py::test_abort_during_verification PASSED        [ 31%]
+tests/test_transactions.py::test_real_process_crash[before] PASSED       [ 33%]
+tests/test_transactions.py::test_real_process_crash[after] PASSED        [ 35%]
+tests/test_maintenance.py::test_compact PASSED                           [ 37%]
+tests/test_maintenance.py::test_restore PASSED                           [ 38%]
+tests/test_maintenance.py::test_restore_schema PASSED                    [ 40%]
+tests/test_maintenance.py::test_mixed_compaction PASSED                  [ 42%]
+tests/test_maintenance.py::test_exact_duplicates_nulls PASSED            [ 44%]
+tests/test_maintenance.py::test_mismatch_rejected PASSED                 [ 46%]
+tests/test_maintenance.py::test_reader_fence PASSED                      [ 48%]
+tests/test_maintenance.py::test_query_lost_lease PASSED                  [ 50%]
+tests/test_maintenance.py::test_orphan_gc PASSED                         [ 51%]
+tests/test_maintenance.py::test_gc_preserves_staging PASSED              [ 53%]
+tests/test_maintenance.py::test_gc_non_test_bucket PASSED                [ 55%]
+tests/test_maintenance.py::test_writer_fence PASSED                      [ 57%]
+tests/test_maintenance.py::test_concurrent_compact_append PASSED         [ 59%]
+tests/test_maintenance.py::test_recover_killed_stager PASSED             [ 61%]
+tests/test_maintenance.py::test_compaction_crash[before] PASSED          [ 62%]
+tests/test_maintenance.py::test_compaction_crash[after] PASSED           [ 64%]
+tests/test_maintenance.py::test_owner PASSED                             [ 66%]
+tests/test_schema.py::test_full_evolution PASSED                         [ 68%]
+tests/test_schema.py::test_empty_table PASSED                            [ 70%]
+tests/test_schema.py::test_invalid_changes[changes0] PASSED              [ 72%]
+tests/test_schema.py::test_invalid_changes[changes1] PASSED              [ 74%]
+tests/test_schema.py::test_invalid_changes[changes2] PASSED              [ 75%]
+tests/test_schema.py::test_invalid_changes[changes3] PASSED              [ 77%]
+tests/test_schema.py::test_invalid_changes[changes4] PASSED              [ 79%]
+tests/test_schema.py::test_invalid_changes[changes5] PASSED              [ 81%]
+tests/test_schema.py::test_invalid_changes[changes6] PASSED              [ 83%]
+tests/test_schema.py::test_precision_guard PASSED                        [ 85%]
+tests/test_schema.py::test_date_widen PASSED                             [ 87%]
+tests/test_schema.py::test_corrupt_schema PASSED                         [ 88%]
+tests/test_schema.py::test_missing_old_schema PASSED                     [ 90%]
+tests/test_schema.py::test_schema_owner PASSED                           [ 92%]
+tests/test_schema.py::test_schema_concurrency PASSED                     [ 94%]
+tests/test_schema.py::test_staged_append_conflicts_after_schema PASSED   [ 96%]
+tests/test_schema.py::test_atomic_rollback PASSED                        [ 98%]
+tests/test_schema.py::test_concurrent_idempotent_schema PASSED           [100%]
+
+============================= slowest 20 durations =============================
+3.55s teardown tests/test_maintenance.py::test_owner
+3.47s teardown tests/test_transactions.py::test_real_process_crash[after]
+2.00s teardown tests/test_schema.py::test_concurrent_idempotent_schema
+1.48s call     tests/test_maintenance.py::test_compaction_crash[before]
+1.45s call     tests/test_maintenance.py::test_compaction_crash[after]
+1.39s call     tests/test_transactions.py::test_ten_competing_writers
+1.36s call     tests/test_transactions.py::test_real_process_crash[before]
+1.34s call     tests/test_transactions.py::test_real_process_crash[after]
+1.27s call     tests/test_maintenance.py::test_recover_killed_stager
+0.76s setup    tests/test_schema.py::test_full_evolution
+0.63s setup    tests/test_maintenance.py::test_compact
+0.63s setup    tests/test_transactions.py::test_publish_and_replay
+0.55s call     tests/test_maintenance.py::test_mixed_compaction
+0.48s call     tests/test_schema.py::test_full_evolution
+0.46s call     tests/test_maintenance.py::test_restore
+0.36s call     tests/test_maintenance.py::test_concurrent_compact_append
+0.35s call     tests/test_maintenance.py::test_exact_duplicates_nulls
+0.35s call     tests/test_maintenance.py::test_compact
+0.34s call     tests/test_transactions.py::test_second_append
+0.33s call     tests/test_maintenance.py::test_orphan_gc
+============================= 54 passed in 31.93s ==============================

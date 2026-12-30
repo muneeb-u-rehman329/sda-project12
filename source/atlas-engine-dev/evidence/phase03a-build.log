@@ -1,0 +1,48 @@
+time="2026-12-16T15:53:11Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [tests internal] load build definition from Dockerfile
+#1 transferring dockerfile: 304B done
+#1 DONE 0.0s
+
+#2 [tests internal] load metadata for docker.io/library/python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#2 DONE 0.0s
+
+#3 [tests internal] load .dockerignore
+#3 transferring context: 85B done
+#3 DONE 0.0s
+
+#4 [tests 1/7] FROM docker.io/library/python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 DONE 0.0s
+
+#5 [tests internal] load build context
+#5 transferring context: 31.95kB done
+#5 DONE 0.0s
+
+#6 [tests 2/7] WORKDIR /app
+#6 CACHED
+
+#7 [tests 3/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [tests 4/7] RUN pip install --no-cache-dir -r requirements.txt && pip check
+#8 CACHED
+
+#9 [tests 5/7] COPY src/ src/
+#9 CACHED
+
+#10 [tests 6/7] COPY tests/ tests/
+#10 DONE 0.1s
+
+#11 [tests 7/7] COPY migrations/ migrations/
+#11 DONE 0.1s
+
+#12 [tests] exporting to image
+#12 exporting layers 0.1s done
+#12 writing image sha256:e10ef606537aa19d7b4277e9edf08ac5f67178a46402c24f290c92c19b4d52bb done
+#12 naming to docker.io/library/atlas-dev-tests done
+#12 DONE 0.1s
+
+#13 [tests] resolving provenance for metadata file
+#13 DONE 0.0s
+ tests  Built

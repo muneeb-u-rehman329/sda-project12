@@ -1,0 +1,19 @@
+{
+  "phase": "02E",
+  "total_tests_passed": 111,
+  "new_tests": 19,
+  "committed_rows": 1110000,
+  "commit_records": 3,
+  "concurrent_writers": 10,
+  "winning_commits": 1,
+  "conflicted_writers": 9,
+  "crash_before_commit": "PASS",
+  "crash_after_commit": "PASS",
+  "recreated_database_recovery": "PASS",
+  "pre_publication_backup_restore": "PASS",
+  "live_lakehouse_containers_unchanged": 13,
+  "existing_non_atlas_at_start": 24,
+  "existing_non_atlas_unchanged": 24,
+  "changed": [],
+  "missing": []
+}

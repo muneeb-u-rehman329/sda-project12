@@ -1,0 +1,19 @@
+services:
+  web:
+    extends:
+      file: compose.yml
+      service: tests
+    image: atlas-dev-tests:latest
+    env_file:
+      - ${ATLAS_WEB_ENV_FILE:-/etc/atlas-dev/web.env}
+    ports:
+      - "127.0.0.1:19821:19821"
+    cpus: 0.35
+    mem_limit: 512m
+    command: ["sh","-c","python -m atlas.migrate up && python -m atlas.init_dev && exec python -m atlas.webapp"]
+    restart: "no"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:19821/api/atlas/v1/health',timeout=5).read()"]
+      interval: 15s
+      timeout: 7s
+      retries: 3

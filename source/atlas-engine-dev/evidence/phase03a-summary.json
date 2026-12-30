@@ -1,0 +1,26 @@
+{
+  "phase": "03A",
+  "tests_passed": 202,
+  "new_tests": 22,
+  "models": 12,
+  "preserved_rows": 1110000,
+  "registered_warehouse_objects": 17,
+  "new_buckets": [
+    {
+      "bucket": "atlas-ingestion-source",
+      "objects": 0
+    },
+    {
+      "bucket": "atlas-ingestion-quarantine",
+      "objects": 0
+    }
+  ],
+  "existing_containers": 31,
+  "unchanged": 30,
+  "live_lakehouse_unchanged": 13,
+  "missing": [
+    "druvex-ci-review-991dea546-a16294"
+  ],
+  "changed": [],
+  "backup_restore": "PASS"
+}

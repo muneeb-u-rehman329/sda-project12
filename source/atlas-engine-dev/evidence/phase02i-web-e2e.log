@@ -1,0 +1,27 @@
+PASS: anonymous API blocked
+PASS: invalid credential rejected
+PASS: cross-origin login rejected
+PASS: CSRF rejected
+PASS: host allowlist
+PASS: dataset and table creation
+PASS: read-only role enforced
+PASS: cross-owner access rejected
+PASS: strict row validation
+PASS: staging, prepare, atomic commit and retry
+PASS: structured queries and SQL injection rejection
+PASS: schema evolution and historical reads
+PASS: stale mutation rejected
+PASS: destructive maintenance not exposed
+PASS: logout revokes session
+PASS: browser sign-in, create dataset/table
+PASS: browser CSV stage and commit
+PASS: browser filter data
+PASS: browser real analytics
+PASS: browser schema edit
+PASS: browser compaction and dry-run maintenance
+PASS: browser historical schema and data
+PASS: browser restore historical version
+PASS: mobile layout without horizontal page overflow
+PASS: browser logout and no uncaught JS errors
+PASS: browser viewer controls restricted
+{"passed": 26, "checks": ["anonymous API blocked", "invalid credential rejected", "cross-origin login rejected", "CSRF rejected", "host allowlist", "dataset and table creation", "read-only role enforced", "cross-owner access rejected", "strict row validation", "staging, prepare, atomic commit and retry", "structured queries and SQL injection rejection", "schema evolution and historical reads", "stale mutation rejected", "destructive maintenance not exposed", "logout revokes session", "browser sign-in, create dataset/table", "browser CSV stage and commit", "browser filter data", "browser real analytics", "browser schema edit", "browser compaction and dry-run maintenance", "browser historical schema and data", "browser restore historical version", "mobile layout without horizontal page overflow", "browser logout and no uncaught JS errors", "browser viewer controls restricted"]}

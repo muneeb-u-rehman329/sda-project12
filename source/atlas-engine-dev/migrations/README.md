@@ -1,0 +1,2 @@
+# Atlas migrations
+001_metadata creates the 12 core entities plus two relationship tables in schema atlas. The runner takes a PostgreSQL transaction advisory lock, records SHA-256 checksums, and rolls back failed DDL. Repeat up is safe. Down is restricted to disposable atlas_test_* databases and must never be used on the persistent dev catalog. Before applying further migrations, back up and test restore. Run from project directory: `docker compose --env-file /etc/atlas-dev/infra.env run --rm tests python -m atlas.migrate up`.

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas | Lakehouse &amp; Analytics Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="login" class="login">
+    <div class="login-shell">
+      <section class="login-hero" aria-label="Platform overview">
+        <div class="hero-top">
+          <div class="brand light"><span class="mark light">A</span> Atlas<span class="dot">.</span></div>
+          <span class="hero-pill"><i></i> ATF-1 · Docker Live</span>
+        </div>
+        <div class="hero-copy">
+          <p class="hero-eyebrow">ENTERPRISE LAKEHOUSE ENGINE</p>
+          <h2>Query 20M+ rows.<br>Govern every column.</h2>
+          <p class="hero-desc">A custom transactional Parquet table format over S3 object storage with optimistic concurrency, time travel, DuckDB analytics, lineage impact, and policy-as-code masking.</p>
+          <div class="hero-stats">
+            <div><strong>20.53M</strong><span>Committed rows</span></div>
+            <div><strong>8.9×</strong><span>ZSTD vs PG heap</span></div>
+            <div><strong>~1.4s</strong><span>20M-row DuckDB scan</span></div>
+          </div>
+        </div>
+        <div class="hero-stack">
+          <span>ATF-1</span>
+          <span>PostgreSQL 16</span>
+          <span>DuckDB v1.4</span>
+          <span>Apache Parquet</span>
+          <span>S3 CAS</span>
+        </div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-card">
+          <p class="eyebrow">PRIVATE WORKSPACE</p>
+          <h1>Sign in</h1>
+          <p class="login-sub">Enter your local workspace credentials to explore datasets, analytics, and governance controls.</p>
+          <form id="login-form">
+            <label>Account
+              <input id="username" autocomplete="username" placeholder="admin" required>
+            </label>
+            <label>Access code
+              <div class="pw-wrap">
+                <input id="code" type="password" autocomplete="current-password" placeholder="Enter access code" required>
+                <button type="button" id="toggle-pw" class="pw-toggle" aria-label="Show access code">Show</button>
+              </div>
+            </label>
+            <button class="primary login-submit" type="submit">Sign in to Atlas</button>
+          </form>
+          <p id="login-error" role="alert"></p>
+          <div class="login-foot">
+            <span>HttpOnly · SameSite=Strict · CSRF protected</span>
+            <span>Loopback 127.0.0.1:19821</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="workspace" hidden>
+    <aside id="sidebar">
+      <div class="brand"><span class="mark">A</span> Atlas<span class="dot">.</span></div>
+      <div class="env"><i></i> Live Docker workspace</div>
+
+      <div class="side-head">PLATFORM</div>
+      <nav class="side-nav" id="global-nav" aria-label="Platform navigation">
+        <button type="button" data-view="overview" class="side-entry active">
+          <svg class="nav-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 14.5h13M4.5 11.5v-3M9 11.5V4.5M13.5 11.5v-5"/></svg>
+          <span>Analytics &amp; Overview</span>
+        </button>
+        <button type="button" data-view="catalog" class="side-entry">
+          <svg class="nav-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.5 11.5l3.5 3.5"/></svg>
+          <span>Data Catalog</span>
+        </button>
+        <button type="button" data-view="governance" class="side-entry">
+          <svg class="nav-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2l6 2.5v4.3c0 3.7-2.6 5.9-6 6.8-3.4-.9-6-3.1-6-6.8V4.7l6-2.5z"/><path d="M6.5 9.2l1.8 1.8 3.5-3.6"/></svg>
+          <span>Governance Hub</span>
+        </button>
+        <button type="button" data-view="storage" class="side-entry">
+          <svg class="nav-ico" viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="9" cy="4.5" rx="6" ry="2.2"/><path d="M3 4.5v4.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V4.5"/><path d="M3 9v4.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V9"/></svg>
+          <span>Scale &amp; Storage</span>
+        </button>
+        <button type="button" data-view="lab" class="side-entry">
+          <svg class="nav-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5l4.5 4.5L3 13.5"/><path d="M9.5 13.5H15"/></svg>
+          <span>DuckDB Lab &amp; Health</span>
+        </button>
+      </nav>
+
+      <div class="side-divider"></div>
+
+      <div class="side-head">YOUR DATA <button type="button" id="new-dataset" class="small" title="Create dataset">+</button></div>
+      <div id="datasets" class="side-list"></div>
+
+      <div class="side-head">TABLES <button type="button" id="new-table" class="small" title="Create table">+</button></div>
+      <div id="tables" class="side-list"></div>
+
+      <div class="side-bottom">
+        <div class="account-pill">
+          <span class="avatar" id="account-initial">A</span>
+          <div class="account-meta">
+            <strong id="account"></strong>
+            <small id="account-role">ATF-1 workspace</small>
+          </div>
+        </div>
+        <button type="button" id="logout" class="ghost-btn">Sign out</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="header-left">
+          <button type="button" id="mobile-menu" class="icon-btn" aria-label="Toggle menu">☰</button>
+          <div class="crumb" id="crumb">Platform / Analytics &amp; Overview</div>
+        </div>
+        <div class="header-right">
+          <div id="status" role="status"></div>
+          <button type="button" id="refresh-btn" class="ghost-btn">Refresh</button>
+        </div>
+      </header>
+
+      <section id="global-view"></section>
+
+      <section id="table-view" hidden>
+        <div class="heading">
+          <div>
+            <p class="eyebrow" id="table-eyebrow">ATF-1 TABLE</p>
+            <h1 id="table-name"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <div class="heading-actions">
+            <button type="button" id="cdc-ingest" class="secondary-btn">CDC ingest</button>
+            <button type="button" class="primary" id="upload">Upload data</button>
+          </div>
+        </div>
+        <div class="metrics">
+          <article class="kpi-tile"><p>Committed rows</p><strong id="row-count">0</strong></article>
+          <article class="kpi-tile"><p>Current version</p><strong id="version">V0</strong></article>
+          <article class="kpi-tile"><p>Data files</p><strong id="files">0</strong></article>
+          <article class="kpi-tile"><p>Columns</p><strong id="column-count">0</strong></article>
+        </div>
+        <nav id="tabs" aria-label="Table tabs">
+          <button type="button" data-tab="browse" class="active">Data explorer</button>
+          <button type="button" data-tab="analytics">Table analytics</button>
+          <button type="button" data-tab="history">Version history</button>
+          <button type="button" data-tab="schema">Columns</button>
+          <button type="button" data-tab="transactions">Transactions</button>
+          <button type="button" data-tab="maintenance">Maintenance</button>
+          <button type="button" data-tab="governance">Governance</button>
+        </nav>
+        <div id="panel"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <form id="modal-form">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button type="button" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="modal-body"></div>
+      <p id="modal-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="ghost-btn">Cancel</button>
+        <button id="modal-submit" class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="tooltip" class="chart-tooltip" hidden></div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+PASS: committed PostgreSQL marker survived recreation
+PASS: object checksum survived recreation

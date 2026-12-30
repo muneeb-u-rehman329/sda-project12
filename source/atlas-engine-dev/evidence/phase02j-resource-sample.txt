@@ -1,0 +1,8 @@
+atlas-dev-web-1 0.01% 65.08MiB / 1.5GiB
+atlas-dev-postgres-1 0.00% 51.2MiB / 512MiB
+atlas-dev-storage-1 1.92% 34.65MiB / 896MiB
+               total        used        free      shared  buff/cache   available
+Mem:           23972       11741        1183         379       11751       12231
+Swap:           6143        2085        4058
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G  151G   43G  79% /

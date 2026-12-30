@@ -1,0 +1,16 @@
+{
+  "phase": "02D",
+  "total_tests_passed": 92,
+  "new_tests": 17,
+  "prepared_rows": 1110000,
+  "prepared_snapshots": 3,
+  "manifest_documents": 4,
+  "verified_parquet_files": 6,
+  "committed_rows": 0,
+  "commit_records": 0,
+  "live_lakehouse_containers_unchanged": 13,
+  "existing_non_atlas_at_start": 23,
+  "existing_non_atlas_unchanged": 23,
+  "changed": [],
+  "missing": []
+}

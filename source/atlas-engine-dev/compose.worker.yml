@@ -1,0 +1,15 @@
+services:
+  worker:
+    extends:
+      file: compose.yml
+      service: tests
+    image: atlas-dev-tests:latest
+    cpus: 0.30
+    mem_limit: 1024m
+    volumes:
+      - /var/lib/atlas-dev/reader-spool:/spool
+    environment:
+      ATLAS_READER_SPOOL: /spool
+    command: ["python","-m","atlas.job_worker"]
+    restart: "no"
+    profiles: ["ingestion-worker"]

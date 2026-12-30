@@ -1,0 +1,4 @@
+PASS: private viewer authenticated, 1M retained rows, 25 real records displayed, editing hidden
+PASS: five actual region groups rendered
+PASS: retained historical empty snapshot rendered
+PASS: editor authenticated with separate empty workspace

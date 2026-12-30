@@ -1,0 +1,4 @@
+atlas-dev-postgres-1 20.26MiB / 512MiB 5.13%
+atlas-dev-storage-1 15.93MiB / 896MiB 0.04%
+46M	/var/lib/docker/volumes/atlas-dev_metadata/_data
+196K	/var/lib/docker/volumes/atlas-dev_objects/_data

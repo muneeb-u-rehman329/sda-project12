@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project 10 — Atlas Engine / ATF-1 Status Report</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #14211b; background: #f5f6f2; margin: 0; padding: 28px; line-height: 1.5; font-size: 13px; }
+  .sheet { max-width: 960px; margin: 0 auto; background: #fff; padding: 34px 40px; border-radius: 14px; border: 1px solid #d9e1d9; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3b8264; margin: 0 0 6px; }
+  h1 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-size: 16px; color: #174b35; margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e3eae3; }
+  p { color: #415147; margin: 0 0 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #68766d; margin-bottom: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 20px; }
+  .kpi { background: #f2f5f0; border: 1px solid #dde6dd; border-radius: 10px; padding: 12px 14px; }
+  .kpi.hero { background: #174b35; color: #fff; border-color: #174b35; }
+  .kpi span { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  .kpi strong { display: block; font-size: 22px; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+  th, td { border: 1px solid #e0e7e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2ec; color: #174b35; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #ddebe0; color: #174b35; white-space: nowrap; }
+  .badge.warn { background: #fbf3e3; color: #8c5a0e; }
+  .badge.bad { background: #faeae9; color: #a93832; }
+  .callout { background: #f2f6f2; border-left: 4px solid #174b35; padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 12px; color: #2b3d33; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f2f4ef; padding: 1px 5px; border-radius: 4px; }
+  pre { background: #14211b; color: #e8f1eb; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 11.5px; }
+  ul { margin: 6px 0 12px; padding-left: 20px; color: #415147; }
+  li { margin-bottom: 4px; }
+  @media print { body { background: #fff; padding: 0; } .sheet { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="eyebrow">Project 10 · Data Lakehouse &amp; Governance Platform</p>
+  <h1>Atlas Engine / ATF-1 — Implementation Status</h1>
+  <div class="meta">
+    <span><strong>Updated:</strong> 30 December 2026</span>
+    <span><strong>Active App:</strong> <code>source/atlas-engine-dev</code></span>
+    <span><strong>URL:</strong> <code>http://127.0.0.1:19821</code></span>
+    <span><strong>Separate Stack:</strong> <code>source/druvex-atlas</code> (OpenLakehouse)</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi hero"><span>Committed Rows</span><strong>20,531,500</strong></div>
+    <div class="kpi"><span>ZSTD Parquet</span><strong>158.50 MiB</strong></div>
+    <div class="kpi"><span>20M DuckDB Scan</span><strong>~1.43 s</strong></div>
+    <div class="kpi"><span>Compression vs PG</span><strong>~8.9× smaller</strong></div>
+  </div>
+
+  <div class="callout">
+    <strong>Executive summary:</strong> The custom ATF-1 engine runs live on Docker with <strong>20,531,500 real committed Parquet rows</strong> across 7 tables (including 20,000,000 rows in <code>Ingestions</code>), live DuckDB queries, time travel, compaction, lineage DAG, quality anomaly detection, column masking / policy-as-code, active-snapshot erasure propagation &amp; verification, team cost showback, and a live <strong>DuckDB Lab &amp; Health</strong> workspace.
+    <em>Note:</em> <code>source/druvex-atlas</code> is a separate unintegrated reference stack (Spark/Iceberg/Polaris/Trino/Kafka).
+  </div>
+
+  <h2>1. Live Docker Dataset Inventory</h2>
+  <table>
+    <thead><tr><th>Dataset / Table</th><th>Rows</th><th>Version</th><th>Files</th><th>ZSTD Parquet</th><th>Quality</th></tr></thead>
+    <tbody>
+      <tr><td>Ingestions / Ingestions</td><td><strong>20,000,000</strong></td><td>V1</td><td>80</td><td>151.31 MiB</td><td>—</td></tr>
+      <tr><td>Retail Analytics / Online Orders</td><td>185,000</td><td>V2</td><td>2</td><td>2.55 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><td>Customer 360 / Customer Profiles</td><td>120,000</td><td>V1</td><td>1</td><td>1.66 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><td>Customer Scales / Customer Scales</td><td>100,000</td><td>V1</td><td>1</td><td>1.49 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><td>Digital Operations / Customer Events</td><td>100,000</td><td>V1</td><td>1</td><td>1.24 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><td>Platform Telemetry / Small File Telemetry</td><td>24,000</td><td>V1</td><td>12</td><td>0.21 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><td>Anomalies / Anomalies</td><td>2,500</td><td>V1</td><td>1</td><td>0.04 MiB</td><td><span class="badge">PASSED</span></td></tr>
+      <tr><th>Total</th><th>20,531,500</th><th>—</th><th>98</th><th>158.50 MiB</th><th>7/7 passed</th></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Bugs Fixed &amp; UI Upgrades (30 Dec 2026)</h2>
+  <ul>
+    <li>Fixed <code>Cannot read properties of null (reading 'replaceChildren')</code> in the Governance and Data Catalog views by replacing legacy DOM handlers and wiring all tabs to live backend routes.</li>
+    <li>Fixed <code>Cannot read properties of undefined (reading 'length')</code> in Analytics Overview (<code>data.anomalies.length</code>) with defensive fallbacks across dashboard payloads.</li>
+    <li>Fixed <code>governance.py</code> bugs: <code>seenDst → seen_dst</code> in <code>add_lineage</code>, <code>cur.fetchone()</code> called after <code>_audit()</code>, dict-cursor indexing in <code>create_quality_rule</code>, and schema-version lookup in <code>list_all_policies</code>.</li>
+    <li>Fixed <code>execute_and_verify_erasure()</code> to publish rewritten active snapshots via <code>Maintenance._publish()</code> and independently re-scan verifying <code>0</code> remaining matches.</li>
+    <li>Added atomic temp-write + <code>If-None-Match: *</code> (<code>412</code>) CAS support in <code>storage-submission.py</code> and switched <code>webapp.py</code> to <code>ThreadingHTTPServer</code>.</li>
+    <li>Built CSP-compliant inline SVG dashboards: <strong>Analytics &amp; Overview</strong>, <strong>Data Catalog</strong>, <strong>Governance Hub</strong>, <strong>Scale &amp; Storage</strong>, and <strong>DuckDB Lab &amp; Health</strong>.</li>
+    <li>Fixed sidebar UX: clicking a dataset auto-opens its first table; clicking any <code>PLATFORM</code> item deselects the active dataset/table.</li>
+    <li>Fixed overlapping X-axis labels on <code>svgBarChart()</code> by auto-rotating dense/date labels <code>-35°</code> with expanded bottom padding.</li>
+  </ul>
+
+  <h2>3. Requirement-by-Requirement Status</h2>
+  <table>
+    <thead><tr><th>Requirement</th><th>Status</th><th>Evidence &amp; Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Custom table format (ATF-1) &amp; optimistic commits</td><td><span class="badge">Implemented</span></td><td>ZSTD Parquet over S3 (<code>If-None-Match</code> CAS), PostgreSQL catalog, immutable snapshots/manifests, revision CAS.</td></tr>
+      <tr><td>Versioned tables, time travel &amp; schema evolution</td><td><span class="badge">Verified</span></td><td><code>GET /api/tables/{id}?asOf=</code>, revision selector, stable <code>PARQUET:field_id</code>; <code>Online Orders</code> V1=150K → V2=185K.</td></tr>
+      <tr><td>Compaction (measured small-file benefit)</td><td><span class="badge">Implemented</span></td><td>Returns before/after files, bytes, % saved, and ms. <code>Small File Telemetry</code> (12 files) ready to compact live.</td></tr>
+      <tr><td>Data catalog &amp; cross-dataset search</td><td><span class="badge">Implemented</span></td><td><code>GET /api/atlas/v1/catalog/search?q=</code> with live debounced UI.</td></tr>
+      <tr><td>Lineage graph &amp; impact analysis</td><td><span class="badge">Verified</span></td><td>Cycle-checked DAG, <code>GET /api/lineage/{id}/impact</code>, interactive SVG DAG (5 seeded edges).</td></tr>
+      <tr><td>Quality rules, alerts &amp; anomaly detection</td><td><span class="badge">Implemented</span></td><td>5 rule kinds + statistical z-score / row-count drift detector (<code>GET /api/atlas/v1/quality/anomalies</code>).</td></tr>
+      <tr><td>Column access policies, masking &amp; policy-as-code</td><td><span class="badge">Implemented</span></td><td>Query-time <code>deny</code>/<code>null</code>/<code>redact</code> with side-channel blocking + JSON bundle endpoint.</td></tr>
+      <tr><td>Erasure propagation &amp; verification</td><td><span class="badge">Active Snapshots</span></td><td>Holds + rewrites root &amp; derived lineage tables, verifies 0 post-scan matches. Historical immutable Parquet files are retained and disclosed in evidence.</td></tr>
+      <tr><td>Query service &amp; usage/cost showback</td><td><span class="badge">Verified</span></td><td>Sandboxed DuckDB v1.4.3 + team byte/wall-time cost attribution (326 seeded query records across 6 teams).</td></tr>
+      <tr><td>Batch &amp; CDC ingestion</td><td><span class="badge warn">Partial</span></td><td>Inline <code>POST /api/ingest</code> + Debezium-style <code>POST /api/cdc</code> active. Live Kafka broker lives separately in <code>druvex-atlas</code>.</td></tr>
+      <tr><td>Full access audit</td><td><span class="badge warn">Partial</span></td><td>Immutable in-app Postgres audit trail. Not externally shipped/tamper-evident.</td></tr>
+      <tr><td>Encryption at rest / KMS</td><td><span class="badge bad">Dev Only</span></td><td>No TLS/KMS key management in local dev containers.</td></tr>
+      <tr><td>100M-row demo &amp; catalog-node-kill failover</td><td><span class="badge warn">Partial</span></td><td>20.53M real rows live; conflict guard verified in DuckDB Lab (<code>V2 rejects stale V1</code>). 100M scale and node-kill failover remain unexecuted.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Runtime Health Probes (Live Container)</h2>
+  <p><code>GET /api/atlas/v1/system/health</code> verified live: <strong>PostgreSQL 16.16</strong> (58.9% cache hit), <strong>S3 Object Storage</strong> (<code>head_bucket OK</code>), <strong>DuckDB v1.4.3</strong> (1 thread, 128 MB cap), <strong>PyArrow 26.0.1</strong> (ZSTD), <strong>Python 3.12.16</strong> (RSS ~138.9 MiB, disk free ~205.6 GiB).</p>
+
+  <h2>5. One-Command Startup</h2>
+  <pre>bash source/atlas-engine-dev/start.sh</pre>
+</div>
+</body>
+</html>

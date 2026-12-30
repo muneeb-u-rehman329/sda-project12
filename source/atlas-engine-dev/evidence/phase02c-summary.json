@@ -1,0 +1,60 @@
+{
+  "phase": "02C",
+  "tests_passed": 75,
+  "new_tests": 20,
+  "staged_rows": 1110000,
+  "staged_files": 6,
+  "staged_bytes": 3341059,
+  "live_lakehouse_containers_unchanged": 13,
+  "existing_non_atlas_at_start": 23,
+  "existing_non_atlas_unchanged": 23,
+  "changed": [],
+  "missing": [],
+  "benchmark": [
+    {
+      "rows": 10000,
+      "files": 1,
+      "bytes": 33463,
+      "stage_seconds": 0.15,
+      "rows_per_second": 66803,
+      "verified_read_seconds": 0.033,
+      "unique_ids": 10000,
+      "sum_amount": 4995000.0,
+      "peak_process_rss_mib": 162.03,
+      "table_id": "764096f5-d093-46e7-bd46-199a487937cb",
+      "transaction_id": "8d9f62e3-a6e2-4580-8bfe-d131874485fd",
+      "snapshot_rows": 0,
+      "transaction_state": "STAGED"
+    },
+    {
+      "rows": 100000,
+      "files": 1,
+      "bytes": 302823,
+      "stage_seconds": 0.488,
+      "rows_per_second": 204869,
+      "verified_read_seconds": 0.03,
+      "unique_ids": 100000,
+      "sum_amount": 49950000.0,
+      "peak_process_rss_mib": 167.33,
+      "table_id": "1727d96f-21f4-4f1a-89bc-74a95a22daec",
+      "transaction_id": "00957586-4ea4-4048-93aa-c6177c0ee0d9",
+      "snapshot_rows": 0,
+      "transaction_state": "STAGED"
+    },
+    {
+      "rows": 1000000,
+      "files": 4,
+      "bytes": 3004773,
+      "stage_seconds": 4.774,
+      "rows_per_second": 209482,
+      "verified_read_seconds": 0.25,
+      "unique_ids": 1000000,
+      "sum_amount": 499500000.0,
+      "peak_process_rss_mib": 180.19,
+      "table_id": "25dd9264-f883-4c2d-a668-4ac3f6de2f0c",
+      "transaction_id": "6566af5a-6f69-4ae7-b881-0bddc37873e0",
+      "snapshot_rows": 0,
+      "transaction_state": "STAGED"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+DROP TABLE atlas.erasure_table_blocks;
+DROP TABLE atlas.query_usage;
+DROP TABLE atlas.erasure_requests;
+DROP TABLE atlas.column_policies;
+DROP TABLE atlas.quality_alerts;
+DROP TABLE atlas.quality_runs;
+DROP TABLE atlas.quality_rules;
+DROP TABLE atlas.lineage_edges;
+DROP FUNCTION atlas.guard_erasure_owner();
+DROP FUNCTION atlas.guard_column_policy_owner();
+DROP FUNCTION atlas.guard_quality_rule_owner();
+DROP FUNCTION atlas.guard_lineage_owner();

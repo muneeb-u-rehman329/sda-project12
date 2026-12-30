@@ -1,0 +1,30 @@
+atlas-dev-web-1 53f99fe93e81 Up 7 hours (healthy)
+druvex-stock-actual 0516716e5250 Up 8 hours
+druvex-stock-nextcloud 0bcb0ac04bfc Up 8 hours
+druvex-stock-shlink-private-review fdec0c41e4f4 Up 8 hours
+druvex-stock-wp-web cd126e85e894 Up 8 hours
+druvex-stock-wp-db 3e8a07619fbe Up 8 hours
+atlas-dev-postgres-1 1865f372fd57 Up 9 hours (healthy)
+druvex-stock-audiobookshelf 650caef3bade Up 9 hours
+atlas-dev-storage-1 d5cad82a2295 Up 9 hours (healthy)
+druvex-oss-grist-stage 91369cb2d031 Up 9 hours
+openlakehouse-frontend a4b08bc628b7 Up 10 hours (healthy)
+openlakehouse-backend 326effbe0388 Up 10 hours (healthy)
+openlakehouse-trino eaeacc67c714 Up 11 hours (healthy)
+lakehouse-durable-polaris fc9c80ab12db Up 11 hours (healthy)
+lakehouse-durable-db 6e3a100196b4 Up 12 hours (healthy)
+openlakehouse-keycloak 736b8afa1b17 Up 10 hours (healthy)
+openlakehouse-polaris-bootstrap 21e4e7d5bc31 Up 22 hours (healthy)
+openlakehouse-polaris b90fe728cf71 Up 22 hours (healthy)
+openlakehouse-minio ec5cdb4b1661 Up 23 hours (healthy)
+openlakehouse-postgres 26531a25ee70 Up 23 hours (healthy)
+openlakehouse-openbao 44f961cddb36 Up 23 hours (healthy)
+openlakehouse-redis 10e46a3703af Up 23 hours (healthy)
+openlakehouse-traefik de4fe5d7549f Up 23 hours (healthy)
+holliday-voice-test bec832e1b2ff Up 2 weeks
+sara-livekit-stage ad6bef8b28be Up 2 weeks
+sara-jitsi-web-1 205cccf0c451 Up 2 weeks
+sara-jitsi-prosody-1 35886841a105 Up 2 weeks
+sara-jitsi-jvb-1 18ddcf56761c Up 2 weeks
+sara-jitsi-jicofo-1 722565b6367d Up 2 weeks
+druvex-igauto-redis 40657b1f4e12 Up 3 weeks

@@ -1,0 +1,5 @@
+/atlas-dev-postgres-1 networks=atlas-dev_private  ports={} cpu=450000000 mem=536870912 volumes=atlas-dev_metadata 
+/atlas-dev-storage-1 networks=atlas-dev_private  ports={} cpu=450000000 mem=939524096 volumes=atlas-dev_objects 
+internal=true
+atlas-dev_metadata local
+atlas-dev_objects local

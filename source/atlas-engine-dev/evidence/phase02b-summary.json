@@ -1,0 +1,21 @@
+{
+  "phase": "02B",
+  "core_models": 12,
+  "sql_tables": 14,
+  "new_tests": 44,
+  "total_tests_passed": 55,
+  "phase02a_regression_tests": 11,
+  "migration_down_up_disposable": "PASS",
+  "migration_failed_ddl_rollback": "PASS",
+  "metadata_recreation": "PASS",
+  "original_smoke_persistence": "PASS",
+  "live_lakehouse_ids_unchanged": 13,
+  "existing_non_atlas_unchanged": 21,
+  "existing_non_atlas_at_start": 22,
+  "changed": [],
+  "missing": [
+    "druvex-ci-review-991dea546-b84f79"
+  ],
+  "engine_data_rows": 0,
+  "notes": "Metadata-only. No nonempty snapshot publication or storage integration."
+}

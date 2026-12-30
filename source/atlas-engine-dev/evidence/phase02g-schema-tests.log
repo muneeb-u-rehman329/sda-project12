@@ -1,0 +1,78 @@
+..........F......                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_date_widen ________________________________
+
+ctx = (<psycopg.Connection [IDLE] (host=postgres user=atlas_dev database=atlas_test_1aa9a9ddf4a442e39e4a042003360700) at 0xe... 9, 25, 39, 61872, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))), <atlas.parquet_storage.Objects object at 0xe6e66a22bcd0>)
+
+    def test_date_widen(ctx):
+        c,cat,t,tx,o=ctx;ds=cat.list_datasets()[0]
+        t=cat.create_table(ds.id,"Dates",[FieldSpec("day",LogicalType.DATE,False)])
+        x=cat.begin(t.id,"append","d",{})
+        publish(cat,t,x,o,[{"day":date(2024,2,29)}])
+        SchemaEngine(cat,o).evolve(t.id,[{"op":"widen","name":"day","type":"timestamp_utc"}],"w")
+>       v=QueryEngine(cat,o).execute(t.id,{"select":["day"]})["rows"][0][0]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_schema.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/atlas/query.py:214: in execute
+    with open_query_connection(tmp) as q:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <atlas.query.QueryEngine object at 0xe6e665f50e90>
+tid = UUID('9c3b160b-b1fb-4bd3-bc18-67a023e9d8ea'), spec = {'select': ['day']}
+
+    def execute(self,tid,spec,*,snapshot_id=None,revision=None,as_of=None,timeout=15):
+        if type(timeout) not in (int,float) or not math.isfinite(timeout) or not 0<timeout<=30:raise ValueError("Invalid timeout")
+        if not SLOTS.acquire(blocking=False):raise QueryLimit("Query capacity reached")
+        start=time.monotonic()
+        def remaining():
+            r=timeout-(time.monotonic()-start)
+            if r<=0:raise QueryTimeout("Query deadline exceeded")
+            return r
+        try:
+            snap=resolve_snapshot(self.cat,tid,snapshot_id=snapshot_id,revision=revision,as_of=as_of)
+            columns=self.cat.columns(tid,snap.schema_id)
+            # Validate before any object download.
+            compile_query(spec,columns,[])
+            files=self.engine.reconstruct_committed(tid,snap.id)
+            size=sum(f.bytes for f in files)
+            if len(files)>MAX_FILES or size>MAX_SCAN_BYTES:raise QueryLimit("Snapshot exceeds verified query scan budget")
+            schemas=SchemaEngine(self.cat,self.engine.objects)
+            schemas.ensure_document(tid,snap.schema_id)
+            remaining()
+            with tempfile.TemporaryDirectory(prefix="atlas-query-") as tmp:
+                paths=[]
+                source_schemas=[];cache={snap.schema_id:columns}
+                for i,f in enumerate(files):
+                    remaining();p=Path(tmp)/f"{i}.parquet"
+                    self.engine.objects.download_verified(f,p)
+                    if f.schema_id not in cache:
+                        schemas.ensure_document(tid,f.schema_id);cache[f.schema_id]=self.cat.columns(tid,f.schema_id)
+                    old=cache[f.schema_id];source_schemas.append(old)
+                    expected=arrow_schema(old,tid,f.schema_id)
+                    actual=pq.ParquetFile(p).schema_arrow
+                    if not actual.equals(expected,check_metadata=True):raise IntegrityError("Parquet field schema mismatch")
+                    paths.append(str(p))
+                plan=compile_query(spec,columns,paths,source_schemas if any(f.schema_id!=snap.schema_id for f in files) else None)
+                # Only generated paths and SQL are used; no client-controlled identifiers/functions.
+                with open_query_connection(tmp) as q:
+                    expired=threading.Event()
+                    def interrupt():
+                        expired.set();q.interrupt()
+                    timer=threading.Timer(remaining(),interrupt);timer.start()
+                    try:
+                        cur=q.execute(plan.sql,list(plan.args))
+                        rows=[];bytes_out=2;has_more=False
+                        while True:
+                            remaining()
+>                           row=cur.fetchone()
+                                ^^^^^^^^^^^^^^
+E                           _duckdb.InvalidInputException: Invalid Input Error: Required module 'pytz' failed to import, due to the following Python exception:
+E                           ModuleNotFoundError: No module named 'pytz'
+
+src/atlas/query.py:224: InvalidInputException
+=========================== short test summary info ============================
+FAILED tests/test_schema.py::test_date_widen - _duckdb.InvalidInputException:...
+1 failed, 16 passed in 6.95s
+

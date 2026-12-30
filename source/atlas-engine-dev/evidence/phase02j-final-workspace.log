@@ -1,0 +1,4 @@
+PASS: deployed viewer authenticated; retained 1M table displayed, editing restricted
+PASS: deployed analytics shows five real region groups
+PASS: deployed time-travel query returns empty original snapshot
+PASS: sign-out and no uncaught JS errors
